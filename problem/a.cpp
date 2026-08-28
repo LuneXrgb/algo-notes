@@ -1,48 +1,89 @@
-#pragma GCC optimize(2)
-
 #include <bits/stdc++.h>
 
 using namespace std;
+//小根堆，最小值在1头
+const int N=1e6+10;
+int h[N];
+int hsize;
+int ph[N];//第k次插入的元素在堆的哪个位置
+int hp[N];//堆中位置为p的元素，是哪次插入的
+int k;
 
-const int N=3100005;
-int son[N][2];
-int idx;
+void heap_swap(int a,int b){
+    swap(ph[hp[a]], ph[hp[b]]);
+    swap(hp[a], hp[b]);
+    swap(h[a], h[b]);
+}
 
-void insert(int x){
-    int p=0;
-    for(int i=30;i>=0;i--){
-        int bit=(x>>i)&1;
-        if(!son[p][bit])son[p][bit]=++idx;
-        p=son[p][bit];
+void down(int x){
+    int t=x;
+    if(x*2<=hsize && h[x*2]<h[x])t=x*2;
+    if(x*2+1<=hsize && h[x*2+1]<h[t])t=x*2+1;
+    if(t!=x){
+        heap_swap(x,t);
+        down(t);
     }
 }
 
-int Xor(int x){
-    int p=0,res=0;
-    for(int i=30;i>=0;i--){
-        int bit=(x>>i)&1;
-        if(son[p][!bit]){
-            p=son[p][!bit];
-            res+=1<<i;
-        }
-        else p=son[p][bit];
+void up(int x){
+    while(x>1 && h[x]<h[x/2]){
+        heap_swap(x,x/2);
+        x/=2;
     }
-    return res;
+}
+
+void insert(int x){
+    ++k;
+    ++hsize;
+    h[hsize]=x;
+    ph[k]=hsize;
+    hp[hsize]=k;
+    up(hsize);
+}
+
+void drop(int pos){
+    heap_swap(pos,hsize);
+    ph[hp[hsize]]=0;
+    hp[hsize]=0;
+    hsize--;
+    down(pos);
+    up(pos);
+}
+
+void alter(int id,int x){
+    int pos=ph[id];
+    h[pos]=x;
+    down(pos);
+    up(pos);
 }
 
 int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(0);
     int n;
     cin>>n;
-    vector<int> answer;
-    for(int i=0;i<n;i++){
-        int x;
-        cin>>x;
-        insert(x);
-        answer.push_back(Xor(x));
+    while(n--){
+        string op;
+        cin>>op;
+        if(op=="I"){
+            int x;
+            cin>>x;
+            insert(x);
+        }
+        else if(op=="PM"){
+            cout<<h[1]<<endl;
+        }
+        else if(op=="DM"){
+                drop(1);
+        }
+        else if(op=="D"){
+            int a;
+            cin>>a;
+            drop(ph[a]);
+        }
+        else{
+            int a,x;
+            cin>>a>>x;
+            alter(a,x);
+        }
     }
-    sort(answer.begin(),answer.end());
-    cout<<answer.back()<<endl;
     return 0;
 }
