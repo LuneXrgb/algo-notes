@@ -44,6 +44,7 @@
 | 文件 | 说明 |
 |------|------|
 | [arrangement_template.cpp](arrangement_template.cpp) | 全排列（数组记录路径与使用状态，DFS 回溯，按字典序输出） |
+| [n_queens.cpp](n_queens.cpp) | N 皇后（逐行 DFS，列与对角线判重，回溯恢复棋盘） |
 | [combination_template.cpp](combination_template.cpp) | 组合数（DFS 枚举） |
 
 ## 双指针
