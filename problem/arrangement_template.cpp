@@ -1,24 +1,30 @@
 #include <bits/stdc++.h>
+
 using namespace std;
+
+const int N=12;
+int path[N];
+bool st[N];
 int n;
-vector <int> arr;
-vector <bool>  vis(10,false);
-void dfs(int pos){
-    if(pos==n){
-        for(int i=0;i<n;i++)cout<<setw(5)<<arr[i];
+
+void dfs(int k){
+    if(k==n){
+        for(int i=1;i<=n;i++){
+            cout<<path[i]<<' ';
+        }
         cout<<endl;
-        return;
+        return ;
     }
     for(int i=1;i<=n;i++){
-        if(!vis[i]){
-            vis[i]=true;
-            arr.push_back(i);
-            dfs(pos+1);
-            arr.pop_back();
-            vis[i]=false;
+        if(!st[i]){
+            path[k+1]=i;
+            st[i]=true;
+            dfs(k+1);
+            st[i]=false;
         }
     }
 }
+
 int main(){
     cin>>n;
     dfs(0);
