@@ -47,6 +47,12 @@
 | [n_queens.cpp](n_queens.cpp) | N 皇后（逐行 DFS，列与对角线判重，回溯恢复棋盘） |
 | [combination_template.cpp](combination_template.cpp) | 组合数（DFS 枚举） |
 
+## 广度优先搜索（BFS）
+
+| 文件 | 说明 |
+|------|------|
+| [maze_bfs.cpp](maze_bfs.cpp) | 走迷宫（AcWing 844，网格最短路） |
+
 ## 双指针
 
 | 文件 | 说明 |
@@ -86,6 +92,7 @@
 | [stack_simulation.cpp](stack_simulation.cpp) | 模拟栈（AcWing 828） |
 | [queue_simulation.cpp](queue_simulation.cpp) | 模拟队列（AcWing 829） |
 | [monotonic_stack.cpp](monotonic_stack.cpp) | 单调栈（AcWing 830） |
+| [indexed_min_heap.cpp](indexed_min_heap.cpp) | 模拟堆（AcWing 839） |
 | [sliding_window.cpp](sliding_window.cpp) | 滑动窗口（AcWing 154） |
 | [trie_string.cpp](trie_string.cpp) | Trie 字符串统计（AcWing 835） |
 | [union_find.cpp](union_find.cpp) | 并查集（AcWing 836） |
